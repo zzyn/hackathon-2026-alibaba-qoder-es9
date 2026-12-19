@@ -1,0 +1,30 @@
+{
+  "settings": {"number_of_shards": 1, "number_of_replicas": 0},
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "pl_name": {"type": "keyword", "fields": {"text": {"type": "text"}}},
+      "pl_name_norm": {"type": "keyword"},
+      "hostname": {"type": "keyword"},
+      "hostname_norm": {"type": "keyword"},
+      "dist_pc": {"type": "float"},
+      "dist_ly": {"type": "float"},
+      "pl_rade": {"type": "float"},
+      "pl_bmasse": {"type": "float"},
+      "pl_eqt": {"type": "float"},
+      "pl_insol": {"type": "float"},
+      "pl_orbper": {"type": "float"},
+      "st_teff": {"type": "float"},
+      "st_spectype": {"type": "keyword"},
+      "sy_vmag": {"type": "float"},
+      "ra": {"type": "double"},
+      "dec": {"type": "double"},
+      "sky_pos": {"type": "geo_point"},
+      "pm_ra": {"type": "float"},
+      "pm_dec": {"type": "float"},
+      "discoverymethod": {"type": "keyword"},
+      "disc_year": {"type": "integer"},
+      "source_url": {"type": "keyword", "index": false}
+    }
+  }
+}

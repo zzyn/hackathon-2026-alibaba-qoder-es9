@@ -1,0 +1,23 @@
+{
+  "settings": {
+    "index.mode": "time_series",
+    "index.routing_path": ["target", "sector"],
+    "index.time_series.start_time": "2010-01-01T00:00:00Z",
+    "index.time_series.end_time": "2035-01-01T00:00:00Z",
+    "number_of_replicas": 0
+  },
+  "mappings": {
+    "properties": {
+      "@timestamp": {"type": "date"},
+      "target": {"type": "keyword", "time_series_dimension": true},
+      "sector": {"type": "keyword", "time_series_dimension": true},
+      "flux": {"type": "double", "time_series_metric": "gauge"},
+      "flux_err": {"type": "double", "time_series_metric": "gauge"},
+      "quality": {"type": "integer"},
+      "mission": {"type": "keyword"},
+      "flux_unit": {"type": "keyword"},
+      "cadence_min": {"type": "float"},
+      "source_url": {"type": "keyword", "index": false}
+    }
+  }
+}

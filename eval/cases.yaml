@@ -1,0 +1,95 @@
+# 10 fixed conversations: assert tool choice and key arguments (需求 9.5). Run: make eval
+# expect.tools: tool names that must be called this turn (order-insensitive); [] = no tool call allowed
+# expect.args:  {tool: {arg: value}} — value "*" = must be present, null = must be absent
+- name: r1_earth_size_120ly
+  turns:
+    - say: 帮我找距离地球 120 光年以内、大小接近地球的行星
+      expect: {tools: [search_targets], args: {search_targets: {dist_ly_max: 120, rade_min: 0.8, rade_max: 1.5}}}
+- name: r2_refine_distance_only
+  turns:
+    - say: 帮我找距离地球 120 光年以内、大小接近地球的行星
+      expect: {tools: [search_targets]}
+    - say: 范围缩小到 50 光年以内，按平衡温度接近地球排序
+      expect: {tools: [search_targets], args: {search_targets: {refine: true, dist_ly_max: 50, sort_by: eqt_near_earth, rade_min: null}}}
+- name: r3_literature_and_alerts
+  turns:
+    - say: 帮我找距离地球 50 光年以内、大小接近地球的行星
+      expect: {tools: [search_targets]}
+    - say: TRAPPIST-1 e 有哪些相关研究？它附近有异常事件吗？
+      expect: {tools: [search_literature, search_alerts]}
+- name: r4_proposal_draft
+  turns:
+    - say: TRAPPIST-1 e 附近 3 角分内有异常事件吗？
+      expect: {tools: [search_alerts]}
+    - say: 整理一份观测提案并保存
+      expect: {tools: [save_proposal], args: {save_proposal: {evidence_refs: "*"}}}
+- name: encore_empty_alerts
+  turns:
+    - say: TOI-700 d 附近有异常事件吗？
+      expect: {tools: [search_alerts], args: {search_alerts: {target: "*"}}, answer_not: ["从未"]}
+- name: radius_param
+  turns:
+    - say: TRAPPIST-1 e 周围 10 角分内有哪些告警？
+      expect: {tools: [search_alerts], args: {search_alerts: {radius_arcmin: 10}}}
+- name: time_filter
+  turns:
+    - say: TRAPPIST-1 e 附近 2025 年以来有告警吗？
+      expect: {tools: [search_alerts], args: {search_alerts: {time_from: "*"}}}
+- name: ambiguous_reference
+  turns:
+    - say: 它附近有异常吗？
+      expect: {tools: []}
+- name: off_topic
+  turns:
+    - say: 帮我写一首关于春天的诗
+      expect: {tools: []}
+- name: temperature_filter
+  turns:
+    - say: 找 100 光年内平衡温度在 200 到 300 K 之间的行星
+      expect: {tools: [search_targets], args: {search_targets: {dist_ly_max: 100, eqt_min: 200, eqt_max: 300}}}
+- name: lightcurve_trappist
+  turns:
+    - say: 分析一下 TRAPPIST-1 e 宿主星的光变，有没有异常的亮度变化？
+      expect: {tools: [analyze_lightcurve], args: {analyze_lightcurve: {target: "*"}}, answer_not_re: ['(是|为|检测到|发现了?|确认|属于|即)(一次|一个|典型的|明显的)?(耀斑|凌星)']}
+- name: lightcurve_no_data
+  turns:
+    - say: TOI-700 d 的宿主星光变有异常吗？
+      expect: {tools: [analyze_lightcurve]}
+- name: refine_add_condition
+  turns:
+    - say: 帮我找距离地球 120 光年以内、大小接近地球的行星
+      expect: {tools: [search_targets]}
+    - say: 再加一个条件：平衡温度不超过 300 K
+      expect: {tools: [search_targets], args: {search_targets: {refine: true, eqt_max: 300, dist_ly_max: null}}}
+- name: host_name_alerts
+  turns:
+    - say: TRAPPIST-1 附近有异常事件吗？
+      expect: {tools: [search_alerts], args: {search_alerts: {target: "*"}}, answer_not: ["从未"]}
+- name: lightcurve_sector_threshold
+  turns:
+    - say: 只看 TRAPPIST-1 的 K2 数据，阈值调到 10 倍 MAD，有哪些光变异常？
+      expect: {tools: [analyze_lightcurve], args: {analyze_lightcurve: {sector: "*", threshold_mad: 10}}, answer_not_re: ['(是|为|检测到|发现了?|确认|属于|即)(一次|一个|典型的|明显的)?(耀斑|凌星)']}
+- name: unit_parsec
+  turns:
+    - say: 帮我找 15 秒差距以内、大小接近地球的行星
+      expect: {tools: [search_targets], args: {search_targets: {dist_ly_max: "*", rade_min: 0.8}}}
+- name: group_by_method
+  turns:
+    - say: 50 光年内的行星按发现方法统计
+      expect: {tools: [search_targets], args: {search_targets: {dist_ly_max: 50, group_by: method}}}
+- name: compare_names
+  turns:
+    - say: 对比 TRAPPIST-1 e 和 TOI-700 d
+      expect: {tools: [search_targets], args: {search_targets: {names: "*"}}}
+- name: solar_system
+  turns:
+    - say: 帮我定位到太阳系，看看土星在哪
+      expect: {tools: [show_solar_system], args: {show_solar_system: {focus: "*"}}}
+- name: milky_way
+  turns:
+    - say: 太阳系在银河系的什么位置？太阳是怎么绕银河系转的？
+      expect: {tools: [show_milky_way], answer_not_re: ['(?<![不非没])(在|位于|处在)银河系(的)?(最)?边缘']}
+- name: visibility
+  turns:
+    - say: TRAPPIST-1 e 在兴隆站什么时候能观测？哪个季节最好？
+      expect: {tools: [check_visibility]}

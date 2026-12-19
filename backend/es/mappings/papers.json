@@ -1,0 +1,15 @@
+{
+  "settings": {"number_of_shards": 1, "number_of_replicas": 0},
+  "mappings": {
+    "properties": {
+      "arxiv_id": {"type": "keyword"},
+      "title": {"type": "text"},
+      "abstract": {"type": "text"},
+      "abstract_vec": {"type": "dense_vector", "dims": "__DIMS__", "index": true, "similarity": "cosine"},
+      "target_names": {"type": "keyword"},
+      "authors": {"type": "keyword"},
+      "published": {"type": "date"},
+      "url": {"type": "keyword", "index": false}
+    }
+  }
+}

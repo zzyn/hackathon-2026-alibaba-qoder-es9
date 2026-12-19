@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StarWarp 星跃 · 1 分钟路演</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&family=Space+Grotesk:wght@400..700&display=swap">
+<style>
+:root {
+  --site-bg: #0A0E1A;
+  --site-fg: #E6EBF5;
+  --site-accent: #7CC4FF;
+  --site-on-accent: #0A0E1A;
+  --site-surface: #111729;
+  --site-muted: #A9B4CC;
+  --site-border: #26314D;
+  --site-font: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+  --site-radius: 16px;
+  --site-space: 1;
+  --site-type: 1;
+  --site-motion: 1;
+  --bg: var(--site-bg);
+  --bg-2: var(--site-surface);
+  --ink: var(--site-fg);
+  --ink-soft: var(--site-muted);
+  --blue: var(--site-accent);
+  --gold: #FFD479;
+  --line: var(--site-border);
+}
+body { font-family: var(--site-font); color: var(--ink); }
+section { padding: calc(128px * var(--site-space, 1)); background: var(--bg); color: var(--ink); }
+section.alt { background: var(--bg-2); }
+.latin { font-family: 'Space Grotesk', 'Noto Sans SC', Arial, sans-serif; }
+.eyebrow { font-size: calc(28px * var(--site-type, 1)); letter-spacing: 4px; color: var(--blue); font-weight: 700; margin: 0 0 24px 0; }
+h1.title { font-size: calc(150px * var(--site-type, 1)); font-weight: 700; line-height: 1.05; margin: 0; color: var(--ink); }
+h1.title .zh { color: var(--gold); }
+h2.head { font-size: calc(64px * var(--site-type, 1)); font-weight: 900; line-height: 1.2; margin: 0 0 56px 0; color: var(--ink); }
+p.lead { font-size: calc(44px * var(--site-type, 1)); line-height: 1.45; color: var(--ink-soft); margin: 40px 0 0 0; }
+p.small { font-size: calc(28px * var(--site-type, 1)); line-height: 1.5; color: var(--ink-soft); margin: 0; }
+
+/* cover */
+.cover-text { position: absolute; left: 128px; top: 300px; width: 1180px; }
+.cover-foot { position: absolute; left: 128px; top: 880px; width: 1200px; font-size: calc(28px * var(--site-type, 1)); color: var(--ink-soft); }
+.orbit { position: absolute; left: 1110px; top: 200px; width: 680px; height: 680px; }
+
+/* pain: three sources → one outcome */
+.sources { display: flex; gap: calc(32px * var(--site-space, 1)); }
+section.pain { display: flex; flex-direction: column; }
+.src { flex: 1; background: var(--bg); border: 2px solid var(--line); border-radius: calc(var(--site-radius) * 1.5); padding: calc(56px * var(--site-space, 1)) calc(52px * var(--site-space, 1)); }
+.src h3 { font-size: calc(52px * var(--site-type, 1)); font-weight: 700; margin: 0 0 24px 0; color: var(--blue); }
+.src p { font-size: calc(36px * var(--site-type, 1)); line-height: 1.55; margin: 0; color: var(--ink-soft); }
+.pain-out { position: absolute; left: 128px; top: 770px; width: 1664px; font-size: calc(52px * var(--site-type, 1)); font-weight: 700; line-height: 1.35; color: var(--gold); margin: 0; }
+
+/* how: five steps in a row */
+.steps { display: flex; gap: calc(20px * var(--site-space, 1)); align-items: stretch; }
+.step { flex: 1; background: var(--bg); border: 2px solid var(--line); border-top: 6px solid var(--blue); border-radius: var(--site-radius); padding: calc(32px * var(--site-space, 1)) calc(28px * var(--site-space, 1)); }
+.step .n { font-size: calc(28px * var(--site-type, 1)); color: var(--blue); font-weight: 700; margin: 0 0 8px 0; }
+.step h3 { font-size: calc(40px * var(--site-type, 1)); font-weight: 700; margin: 0 0 12px 0; color: var(--ink); }
+.step p { font-size: calc(26px * var(--site-type, 1)); line-height: 1.45; margin: 0; color: var(--ink-soft); }
+.step.last { border-top-color: var(--gold); }
+.step.last .n { color: var(--gold); }
+.proof { margin-top: calc(48px * var(--site-space, 1)); display: flex; gap: calc(24px * var(--site-space, 1)); align-items: center; }
+.proof-text { font-size: calc(36px * var(--site-type, 1)); line-height: 1.45; color: var(--ink); flex: 1; }
+.proof-text b { color: var(--gold); }
+
+/* close */
+.close-statement { font-size: calc(84px * var(--site-type, 1)); font-weight: 900; line-height: 1.25; margin: 0; color: var(--ink); }
+.close-statement .hl { color: var(--gold); }
+.figures { display: flex; gap: 0; margin-top: calc(88px * var(--site-space, 1)); }
+.fig { flex: 1; border-left: 2px solid var(--line); padding: 0 32px; }
+.fig .v { font-size: calc(72px * var(--site-type, 1)); font-weight: 700; color: var(--blue); margin: 0; line-height: 1.1; }
+.fig .k { font-size: calc(26px * var(--site-type, 1)); color: var(--ink-soft); margin: 8px 0 0 0; }
+.next { display: block; margin-top: calc(80px * var(--site-space, 1)); font-size: calc(40px * var(--site-type, 1)); font-weight: 700; color: var(--gold); text-decoration: none; }
+a.next:hover, a.next:focus-visible { color: var(--blue); outline: none; }
+
+/* motion: arrive staged, finished look is the plain rule */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.a { animation: rise calc(600ms * var(--site-motion, 1)) ease-out both; animation-delay: calc(var(--i, 0) * 140ms * var(--site-motion, 1)); }
+.fade { animation: fadein calc(900ms * var(--site-motion, 1)) ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .a, .fade { animation: none; }
+}
+
+/* cover with product introduction */
+.cv-orbit { position: absolute; left: 1430px; top: 96px; width: 360px; height: 360px; }
+.cv-head { width: 1240px; }
+.cv-head .eyebrow { margin-bottom: 16px; }
+h1.cv-title { font-size: calc(120px * var(--site-type, 1)); font-weight: 700; line-height: 1.05; margin: 0; color: var(--ink); }
+h1.cv-title .zh { color: var(--gold); }
+p.cv-tag { font-size: calc(36px * var(--site-type, 1)); line-height: 1.4; color: var(--ink); margin: 20px 0 0 0; }
+.cv-intro { margin-top: 40px; }
+.cv-intro p { font-size: calc(26px * var(--site-type, 1)); line-height: 1.65; color: var(--ink-soft); margin: 0 0 12px 0; }
+.cv-intro p b { color: var(--ink); font-weight: 700; }
+.cv-cards { display: flex; gap: calc(28px * var(--site-space, 1)); margin-top: calc(28px * var(--site-space, 1)); }
+.cv-card { flex: 1; background: var(--bg-2); border: 2px solid var(--line); border-top: 5px solid var(--blue); border-radius: var(--site-radius); padding: calc(24px * var(--site-space, 1)) calc(28px * var(--site-space, 1)); }
+.cv-card h3 { font-size: calc(30px * var(--site-type, 1)); font-weight: 700; margin: 0 0 10px 0; color: var(--blue); }
+.cv-card p { font-size: calc(24px * var(--site-type, 1)); line-height: 1.55; margin: 0; color: var(--ink-soft); }
+
+/* es: six capabilities */
+.es-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(28px * var(--site-space, 1)); }
+.es-card { background: var(--bg); border: 2px solid var(--line); border-top: 5px solid var(--blue); border-radius: var(--site-radius); padding: calc(28px * var(--site-space, 1)) calc(32px * var(--site-space, 1)); }
+.es-card .es-k { font-size: calc(22px * var(--site-type, 1)); font-weight: 600; color: var(--gold); margin: 0 0 12px 0; letter-spacing: .5px; }
+.es-card h3 { font-size: calc(38px * var(--site-type, 1)); font-weight: 700; margin: 0 0 12px 0; color: var(--ink); }
+.es-card p { font-size: calc(25px * var(--site-type, 1)); line-height: 1.5; margin: 0; color: var(--ink-soft); }
+
+/* ---------- presenter shell ---------- */
+html, body { margin: 0; height: 100%; background: #05070e; overflow: hidden; }
+body { font-family: var(--site-font); }
+.latin { font-family: 'Space Grotesk', 'Noto Sans SC', 'PingFang SC', Arial, sans-serif; }
+#stage { position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; display: none; }
+#stage > section.on { display: block; }
+#stage > section.pain.on { display: flex; }
+#stage > section:not(.on) .a, #stage > section:not(.on) .fade { animation: none; }
+#hud { position: fixed; right: 18px; top: 14px; display: flex; gap: 10px; align-items: center; z-index: 5;
+  font: 600 14px/1 'Space Grotesk', 'PingFang SC', sans-serif; color: var(--ink-soft); }
+#hud button, #hud a { background: rgba(17,23,41,.85); color: var(--ink); border: 1px solid var(--line); border-radius: calc(var(--site-radius) * 0.5); padding: 7px 12px; font: inherit; cursor: pointer; text-decoration: none;
+  transition: background-color calc(180ms * var(--site-motion, 1)) ease-out, color calc(180ms * var(--site-motion, 1)) ease-out; }
+#hud button:hover, #hud a:hover, #hud button:focus-visible, #hud a:focus-visible { background: var(--site-accent); color: var(--site-on-accent); border-color: var(--site-accent); outline: none; }
+#lang { display: inline-flex; border: 1px solid var(--line); border-radius: calc(var(--site-radius) * 0.5); overflow: hidden; }
+#hud #lang button { background: rgba(17,23,41,.85); color: var(--ink-soft); border: 0; border-radius: 0; padding: 7px 10px; }
+#hud #lang button + button { border-left: 1px solid var(--line); }
+#hud #lang button:hover, #hud #lang button:focus-visible { background: rgba(17,23,41,.85); color: var(--ink); }
+#hud #lang button.on, #hud #lang button.on:hover { background: var(--site-accent); color: var(--site-on-accent); }
+#timer { min-width: 92px; text-align: center; padding: 7px 12px; border-radius: calc(var(--site-radius) * 0.5); background: rgba(17,23,41,.85); border: 1px solid var(--line); color: #FFD479; }
+#timer.over { color: #ff6b6b; border-color: #ff6b6b; }
+#dots { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 10px; z-index: 5; }
+#dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+#dots i.on { background: var(--blue); }
+#note { position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%); width: min(1100px, 92vw); z-index: 5; display: none;
+  background: rgba(10,14,26,.94); border: 1px solid var(--line); border-radius: calc(var(--site-radius) * 0.75); padding: 14px 18px; color: var(--ink);
+  font: 400 20px/1.6 'PingFang SC', 'Noto Sans SC', sans-serif; }
+#note b { color: #FFD479; font-weight: 700; margin-right: 8px; }
+body.notes #note { display: block; }
+#script { display: none; position: fixed; inset: 0; overflow: auto; background: #FBFBF8; color: #14213D; z-index: 10;
+  font-family: 'Noto Sans SC', 'PingFang SC', sans-serif; }
+body.script #script { display: block; }
+.sc-wrap { max-width: 860px; margin: 0 auto; padding: 56px 32px 80px; }
+.sc-wrap h1 { font-size: 34px; margin: 0 0 6px; }
+.sc-meta { color: #4A5568; font-size: 16px; margin: 0 0 32px; }
+.sc-row { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid #E2E4EA; }
+.sc-no { width: 34px; height: 34px; border-radius: 50%; background: #14213D; color: #FBFBF8; display: grid; place-items: center; font-weight: 700; }
+.sc-t { color: #8a5a00; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.sc-p { font-size: 22px; line-height: 1.75; margin: 0; }
+.sc-tips { margin-top: 28px; padding: 16px 18px; background: #F1F3F8; border-radius: calc(var(--site-radius) * 0.625); color: #4A5568; font-size: 15px; line-height: 1.7; }
+.sc-close { position: fixed; right: 20px; top: 16px; }
+
+/* English typography: keep the fixed 1920×1080 stage in bounds */
+html[lang="en"] p.cv-tag { font-size: calc(30px * var(--site-type, 1)); }
+html[lang="en"] .cv-intro p { font-size: calc(22px * var(--site-type, 1)); }
+html[lang="en"] .cv-card h3 { font-size: calc(27px * var(--site-type, 1)); }
+html[lang="en"] .cv-card p { font-size: calc(21px * var(--site-type, 1)); }
+html[lang="en"] h2.head { font-size: calc(52px * var(--site-type, 1)); margin-bottom: 40px; }
+html[lang="en"] .src h3 { font-size: calc(42px * var(--site-type, 1)); }
+html[lang="en"] .src p { font-size: calc(28px * var(--site-type, 1)); }
+html[lang="en"] .pain-out { font-size: calc(42px * var(--site-type, 1)); }
+html[lang="en"] .step h3 { font-size: calc(30px * var(--site-type, 1)); }
+html[lang="en"] .step p { font-size: calc(21px * var(--site-type, 1)); }
+html[lang="en"] .step .n { font-size: calc(24px * var(--site-type, 1)); }
+html[lang="en"] .proof-text { font-size: calc(31px * var(--site-type, 1)); }
+html[lang="en"] .es-card h3 { font-size: calc(33px * var(--site-type, 1)); }
+html[lang="en"] .es-card p { font-size: calc(22px * var(--site-type, 1)); }
+html[lang="en"] .es-card .es-k { font-size: calc(20px * var(--site-type, 1)); }
+html[lang="en"] .close-statement { font-size: calc(68px * var(--site-type, 1)); }
+html[lang="en"] .fig .v { font-size: calc(64px * var(--site-type, 1)); }
+html[lang="en"] .fig .k { font-size: calc(22px * var(--site-type, 1)); }
+html[lang="en"] .next { font-size: calc(36px * var(--site-type, 1)); }
+
+@media print {
+  #stage, #hud, #dots, #note, .sc-close { display: none !important; }
+  html, body { overflow: visible; background: #fff; height: auto; }
+  #script { display: block; position: static; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" data-transition="fade">
+<svg class="cv-orbit fade" aria-label="装饰：一颗行星绕恒星运行的轨道示意" width="360" height="360" viewBox="0 0 840 840">
+<defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE7A8"/><stop offset="60%" stop-color="#FFB347"/><stop offset="100%" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="420" cy="420" rx="360" ry="150" fill="none" stroke="#26314D" stroke-width="4" transform="rotate(-24 420 420)"/>
+<ellipse cx="420" cy="420" rx="250" ry="100" fill="none" stroke="#26314D" stroke-width="3" transform="rotate(-24 420 420)"/>
+<circle cx="420" cy="420" r="80" fill="url(#g)"/>
+<circle cx="420" cy="420" r="38" fill="#FFD479"/>
+<circle cx="742" cy="282" r="20" fill="#7CC4FF"/>
+<circle cx="200" cy="500" r="11" fill="#A9B4CC"/>
+</svg>
+<div class="cv-head">
+<p class="eyebrow latin a" style="--i:0">Zack Zou · AGENTHACK SHANGHAI 2026</p>
+<h1 class="cv-title latin a" style="--i:1">StarWarp <span class="zh">星跃</span></h1>
+<p class="cv-tag a" style="--i:2" data-en="An exoplanet observation target research assistant where every claim is traceable">每条理由都能回查的系外行星观测目标调研助手</p>
+</div>
+<div class="cv-intro a" style="--i:3">
+<p data-en="StarWarp is an astronomy research AI agent built on <b>Elasticsearch 9.4</b>. Ask it in plain language, and you can find exoplanets, see where they sit on the star map, check related research, and draft a follow-up observation proposal — all in one workbench.">StarWarp（星跃）是一款基于 <b>Elasticsearch 9.4</b> 的天文探索 AI Agent。用户用自然语言提问，就能在同一个工作台上查找系外行星、查看它们在星图中的位置、核对相关研究，并起草后续观测提案。</p>
+<p data-en="For example, ask “Find planets within 120 light-years of Earth that are close to Earth's size.” StarWarp queries real astronomical catalogs and highlights the matching planets in a 3D star map. Then say “Narrow it to 50 light-years,” and it keeps the size condition, adjusting only the distance range. Once a planet is selected, you can ask “Are there any observation alerts in the sky near it?” or “Draft an observation proposal from this evidence.” Results and sources update with every turn.">比如，你可以问「帮我找一下距离地球 120 光年以内、大小接近地球的行星」。StarWarp 会查询真实天文目录，并在 3D 星图中高亮符合条件的行星。接着说「缩小到 50 光年以内」，它会保留大小条件，只调整距离范围。选中一颗行星后，还可以继续问「它附近的天空有没有观测告警？」或「根据这些资料，帮我起草一份观测提案」。每次查询的结果和来源都会随对话更新。</p>
+</div>
+<div class="cv-cards">
+<div class="cv-card a" style="--i:4"><h3 data-en="Multi-turn exploration">多轮探索</h3><p data-en="The agent remembers earlier filters and the planet in focus, calling catalog, paper, alert, or light-curve tools as you follow up and carrying the evidence into later discussion.">Agent 记住上一轮的筛选条件和当前关注的行星，根据追问调用星表、论文、告警或光变分析工具，把相关证据带入后续讨论。</p></div>
+<div class="cv-card a" style="--i:5"><h3 data-en="Elasticsearch retrieval">Elasticsearch 数据检索</h3><p data-en="Combines keyword and vector search for papers, spatial search for alerts in the sky around a target, time-series analysis for brightness changes worth reviewing, and LogsDB for alert and tool-call records.">结合关键词和向量检索查找相关论文，用空间搜索查阅目标附近天空的观测告警，用时序分析找出值得复核的亮度变化，并通过 LogsDB 组织告警与工具调用记录。</p></div>
+<div class="cv-card a" style="--i:6"><h3 data-en="Interactive 3D star map">可交互的 3D 星图</h3><p data-en="Query results map straight onto the star map. Explore candidate planets in a 3D galactic star field, warp between viewpoints, open real survey imagery, and trace the data source of every result.">查询结果直接映射到星图。用户可以在 3D 银河星海中查看候选行星，通过星际跃迁动效切换视角，打开真实巡天影像，并追溯每项结果的数据来源。</p></div>
+</div>
+
+</section>
+<section id="pain" class="alt pain" data-transition="fade">
+<p class="eyebrow a" style="--i:0" data-en="The problem">痛点</p>
+<h2 class="head a" style="--i:1" data-en="Before an observing proposal, the reasoning behind a target choice is hardest to trace">写观测申请前，选目标的依据最难追溯</h2>
+<div class="sources">
+<div class="src a" style="--i:2"><h3 data-en="NASA catalogs">NASA 星表</h3><p data-en="Distance, radius, equilibrium temperature,<br>planets with missing values quietly drop out">距离、半径、平衡温度，<br>缺值的行星被悄悄漏掉</p></div>
+<div class="src a" style="--i:3"><h3 data-en="arXiv papers">arXiv 论文</h3><p data-en="Chinese questions, English abstracts,<br>keywords miss too much">中文想法、英文摘要，<br>关键词搜不全</p></div>
+<div class="src a" style="--i:4"><h3 data-en="ZTF alerts">ZTF 告警</h3><p data-en="“Not found” is often taken as<br>“doesn't exist”">“没查到”常被当成<br>“不存在”</p></div>
+</div>
+<p class="pain-out a" style="--i:5" data-en="Three sources back and forth, notes by hand —<br>when your advisor asks “where's the evidence?”, you can't say.">三处来回查、手工整理，<br>导师一问“依据从哪来”，就说不清。</p>
+
+</section>
+<section id="how" data-transition="fade">
+<p class="eyebrow a" style="--i:0" data-en="Our approach">我们的做法</p>
+<h2 class="head a" style="--i:1" data-en="One question: the agent queries real data, and every step has a source">一句话提问，Agent 调用真实数据，每一步都有出处</h2>
+<div class="steps">
+<div class="step a" style="--i:2"><p class="n latin">01</p><h3 data-en="Screen targets">筛选目标</h3><p data-en="Full catalog,<br>missing values counted">全量星表<br>缺值也计数</p></div>
+<div class="step a" style="--i:3"><p class="n latin">02</p><h3 data-en="Search papers">检索文献</h3><p data-en="Keywords + vectors,<br>RRF hybrid">关键词 + 向量<br>RRF 混合</p></div>
+<div class="step a" style="--i:4"><p class="n latin">03</p><h3 data-en="Check the sky">核查天区</h3><p data-en="Cone search alerts<br>by angular radius">按角半径<br>锥形搜索告警</p></div>
+<div class="step a" style="--i:5"><p class="n latin">04</p><h3 data-en="Analyze light curves">分析光变</h3><p data-en="ES|QL finds<br>statistical outliers">ES|QL 找<br>统计异常候选</p></div>
+<div class="step last a" style="--i:6"><p class="n latin">05</p><h3 data-en="Check observability">算可观测性</h3><p data-en="Tonight's window<br>and best season">今晚窗口<br>与最佳季节</p></div>
+</div>
+<div class="proof a" style="--i:7">
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFD479" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<p class="proof-text" data-en="The evidence panel shows the <b>actual Elasticsearch queries run</b>, hit counts and sources;<br>when nothing is found, it states <b>what was searched</b> — never “it never happened”.">证据面板显示<b>实际执行的 Elasticsearch 查询</b>、命中数和来源；<br>查不到时，如实说明<b>查了什么范围</b>，不说“从未发生”。</p>
+</div>
+
+</section>
+<section id="es" class="alt">
+<p class="eyebrow a" style="--i:0" data-en="Under the hood">技术底座</p>
+<h2 class="head a" style="--i:1" data-en="One Elasticsearch 9.4, six kinds of work">一个 Elasticsearch 9.4，承担六类工作</h2>
+<div class="es-grid">
+<div class="es-card a" style="--i:2"><p class="es-k latin">dense_vector · kNN · RRF</p><h3 data-en="Hybrid search">混合检索</h3><p data-en="Keyword and semantic ranking fused,<br>with highlighted snippets">关键词与语义向量融合排序，<br>返回高亮片段</p></div>
+<div class="es-card a" style="--i:3"><p class="es-k latin">geo_point · geo_distance</p><h3 data-en="Sky cone search">天区锥形搜索</h3><p data-en="RA/Dec mapped to geo coordinates,<br>alerts found by angular radius">赤经赤纬映射为坐标，<br>按角半径查周边告警</p></div>
+<div class="es-card a" style="--i:4"><p class="es-k latin">TSDB · ES|QL</p><h3 data-en="Light-curve anomalies">光变异常分析</h3><p data-en="Light curves in a time-series index,<br>MEDIAN / MAD flags outliers">时序索引存光变，<br>MEDIAN / MAD 找异常候选</p></div>
+<div class="es-card a" style="--i:5"><p class="es-k latin">terms · histogram · percentiles</p><h3 data-en="Aggregations">聚合统计</h3><p data-en="Group by method, year, temperature;<br>missing counts absent values">按方法、年份、温度分组，<br>missing 统计缺值</p></div>
+<div class="es-card a" style="--i:6"><p class="es-k latin">LogsDB · data stream</p><h3 data-en="Audit trail">可审计留痕</h3><p data-en="Every tool call, alert, proposal<br>goes to a data stream, read back via ES|QL">每次工具调用、告警、提案<br>写入数据流，ES|QL 回查</p></div>
+<div class="es-card a" style="--i:7"><p class="es-k latin">filter · msearch · get</p><h3 data-en="Structured filtering">结构化筛选</h3><p data-en="Range filters over the full catalog;<br>proposals read back exactly by ID">全量星表范围过滤，<br>提案按编号精确读回</p></div>
+</div>
+
+</section>
+<section id="close" class="alt">
+<p class="eyebrow a" style="--i:0" data-en="From research to proposal">从调研到提案</p>
+<p class="close-statement a" style="--i:1" data-en="Write only after you confirm;<br><span class=&quot;hl&quot;>read back by ID the moment it saves</span>, one-click export for your advisor.">你确认才写入，<br><span class="hl">写完立刻按编号回查</span>，一键导出交给导师。</p>
+<div class="figures">
+<div class="fig a" style="--i:2"><p class="v latin">6,477</p><p class="k" data-en="planets (full NASA catalog)">颗行星（NASA 全量）</p></div>
+<div class="fig a" style="--i:3"><p class="v latin">272</p><p class="k" data-en="arXiv abstracts">篇 arXiv 摘要</p></div>
+<div class="fig a" style="--i:4"><p class="v latin">5,094</p><p class="k" data-en="ZTF alert detections">条 ZTF 告警检测</p></div>
+<div class="fig a" style="--i:5"><p class="v latin">3,545</p><p class="k" data-en="light-curve observations">个光变观测点</p></div>
+</div>
+<a class="next a" style="--i:6" href="/" data-workbench data-en="Watch the demo →">下面请看演示 →</a>
+
+</section>
+
+</div>
+<div id="hud"><a href="/" data-workbench title="打开 StarWarp 工作台" data-en-title="Open the StarWarp workbench" data-en="Workbench →">工作台 →</a><span id="timer">0:00 / 1:00</span><button id="btn-notes" title="N" data-en-title="Notes (N)" data-en="Notes">讲稿</button><button id="btn-script" title="S" data-en-title="Full script (S)" data-en="Full script">演讲稿全文</button><button id="btn-reset" title="R" data-en-title="Reset timer (R)" data-en="Reset timer">重置计时</button><div id="lang" role="group" aria-label="语言 / Language"><button type="button" data-lang="zh" class="on">中</button><button type="button" data-lang="en">EN</button></div></div>
+<div id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="note"></div>
+<div id="script"><button class="sc-close" onclick="document.body.classList.remove('script')" data-en="Back to slides">返回幻灯片</button>
+  <div class="sc-wrap"><h1 data-en="StarWarp · 1-minute pitch script">StarWarp 星跃 · 1 分钟路演演讲稿</h1>
+  <p class="sc-meta" data-en="Zack Zou · 5 slides · about 1 minute at a natural pace">Zack Zou · 共 5 页 · 正文约 303 字（正常语速约 1 分钟）</p>
+  <div class="sc-row"><div class="sc-no">1</div><div><div class="sc-t" data-en="~10 s">约 10 秒</div><p class="sc-p" data-en="Hi everyone, I'm Zack Zou, and my project is StarWarp — an exoplanet observation target research assistant where every claim can be traced.">大家好，我是 Zack Zou，作品叫 StarWarp 星跃——一个每条理由都能回查的系外行星观测目标调研助手。</p></div></div><div class="sc-row"><div class="sc-no">2</div><div><div class="sc-t" data-en="~15 s">约 15 秒</div><p class="sc-p" data-en="Before astronomy students write a telescope observing proposal, they bounce between NASA catalogs, arXiv papers, and transient alerts — assembling the reasoning by hand, with little hope of tracing the evidence later.">天文专业的学生写望远镜观测申请之前，要在 NASA 星表、arXiv 论文和瞬变告警之间来回查，理由靠手工整理，事后很难追溯依据。</p></div></div><div class="sc-row"><div class="sc-no">3</div><div><div class="sc-t" data-en="~12 s">约 12 秒</div><p class="sc-p" data-en="In StarWarp, you ask one question, and the agent queries real data and works out whether it's observable tonight. What it searched and how many hits it got sit right on the evidence panel; when nothing is found, it states the range it searched.">在星跃里，你一句话提问，Agent 去查真实数据、算今晚能不能观测；查了什么、命中多少都在证据面板上，查不到就如实说明范围。</p></div></div><div class="sc-row"><div class="sc-no">4</div><div><div class="sc-t" data-en="~12 s">约 12 秒</div><p class="sc-p" data-en="All of this runs on one Elasticsearch 9.4: RRF hybrid search, geo cone search, ES|QL light-curve analysis, aggregations, and LogsDB recording every tool call for audit.">这些都跑在同一个 Elasticsearch 9.4 上：RRF 混合检索、地理锥形搜索、ES|QL 光变分析、聚合统计，LogsDB 记下每次工具调用供审计。</p></div></div><div class="sc-row"><div class="sc-no">5</div><div><div class="sc-t" data-en="~15 s">约 15 秒</div><p class="sc-p" data-en="Finally, it turns the findings into an observation proposal: nothing is written until you confirm, it's read back by ID right after saving, and one click exports it for your advisor. Now, the demo.">最后，它把结论整理成观测提案：你点确认才写入，写完立刻按编号查回来给你看，还能一键导出交给导师。下面请看演示。</p></div></div>
+  <div class="sc-tips" data-en="Controls: ← → / Space / click to advance; N show or hide the note for the current slide; S open the full script; R reset the timer; F fullscreen.<br>
+  After “Watch the demo →” on the last slide, switch to the StarWarp workbench (http://127.0.0.1:5173/).">操作：← → / 空格 / 点击翻页；N 显示或隐藏当前页讲稿；S 打开演讲稿全文；R 重置计时；F 全屏。<br>
+  讲到最后一页说完“下面请看演示”，切到 StarWarp 工作台（http://127.0.0.1:5173/）。</div></div>
+</div>
+<script>
+const slides = [...document.querySelectorAll('#stage > section')];
+const dots = [...document.querySelectorAll('#dots i')];
+const NOTES = {
+  zh: ["大家好，我是 Zack Zou，作品叫 StarWarp 星跃——一个每条理由都能回查的系外行星观测目标调研助手。","天文专业的学生写望远镜观测申请之前，要在 NASA 星表、arXiv 论文和瞬变告警之间来回查，理由靠手工整理，事后很难追溯依据。","在星跃里，你一句话提问，Agent 去查真实数据、算今晚能不能观测；查了什么、命中多少都在证据面板上，查不到就如实说明范围。","这些都跑在同一个 Elasticsearch 9.4 上：RRF 混合检索、地理锥形搜索、ES|QL 光变分析、聚合统计，LogsDB 记下每次工具调用供审计。","最后，它把结论整理成观测提案：你点确认才写入，写完立刻按编号查回来给你看，还能一键导出交给导师。下面请看演示。"],
+  en: ["Hi everyone, I'm Zack Zou, and my project is StarWarp — an exoplanet observation target research assistant where every claim can be traced.","Before astronomy students write a telescope observing proposal, they bounce between NASA catalogs, arXiv papers, and transient alerts — assembling the reasoning by hand, with little hope of tracing the evidence later.","In StarWarp, you ask one question, and the agent queries real data and works out whether it's observable tonight. What it searched and how many hits it got sit right on the evidence panel; when nothing is found, it states the range it searched.","All of this runs on one Elasticsearch 9.4: RRF hybrid search, geo cone search, ES|QL light-curve analysis, aggregations, and LogsDB recording every tool call for audit.","Finally, it turns the findings into an observation proposal: nothing is written until you confirm, it's read back by ID right after saving, and one click exports it for your advisor. Now, the demo."]
+};
+const TIMES = {
+  zh: ["约 10 秒","约 15 秒","约 12 秒","约 12 秒","约 15 秒"],
+  en: ["~10 s","~15 s","~12 s","~12 s","~15 s"]
+};
+let lang = localStorage.getItem('sw_lang') === 'en' ? 'en' : 'zh';
+let cur = 0, t0 = null, timerId = null;
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.getElementById('stage').style.transform = `scale(${s}) translate(-50%, -50%)`;
+}
+function renderNote() {
+  document.getElementById('note').innerHTML = `<b>${TIMES[lang][cur]}</b>${NOTES[lang][cur]}`;
+}
+function applyLang() {
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+  document.title = lang === 'en' ? 'StarWarp · 1-minute pitch' : 'StarWarp 星跃 · 1 分钟路演';
+  document.querySelectorAll('[data-en]').forEach((el) => {
+    if (!('zh' in el.dataset)) el.dataset.zh = el.innerHTML;
+    el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.zh;
+  });
+  document.querySelectorAll('[data-en-title]').forEach((el) => {
+    if (!('zhTitle' in el.dataset)) el.dataset.zhTitle = el.getAttribute('title') || '';
+    el.setAttribute('title', lang === 'en' ? el.dataset.enTitle : el.dataset.zhTitle);
+  });
+  const orb = document.querySelector('.cv-orbit');
+  if (orb) orb.setAttribute('aria-label', lang === 'en' ? 'Decorative: a planet orbiting a star' : '装饰：一颗行星绕恒星运行的轨道示意');
+  document.querySelectorAll('#lang button').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
+  renderNote();
+}
+function show(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => { s.classList.toggle('on', k === cur); });
+  const el = slides[cur]; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); // replay arrival motion
+  dots.forEach((d, k) => d.classList.toggle('on', k === cur));
+  renderNote();
+  if (t0 === null) startTimer();
+}
+function startTimer() {
+  t0 = Date.now();
+  clearInterval(timerId);
+  timerId = setInterval(() => {
+    const s = Math.floor((Date.now() - t0) / 1000);
+    const el = document.getElementById('timer');
+    el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} / 1:00`;
+    el.classList.toggle('over', s > 60);
+  }, 250);
+}
+addEventListener('resize', fit);
+addEventListener('keydown', (e) => {
+  if (document.body.classList.contains('script') && e.key !== 's' && e.key !== 'S' && e.key !== 'Escape') return;
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  else if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('notes');
+  else if (e.key === 's' || e.key === 'S') document.body.classList.toggle('script');
+  else if (e.key === 'Escape') document.body.classList.remove('script');
+  else if (e.key === 'r' || e.key === 'R') startTimer();
+  else if (e.key === 'f' || e.key === 'F') document.documentElement.requestFullscreen?.();
+});
+document.getElementById('stage').addEventListener('click', () => show(cur + 1));
+document.getElementById('btn-notes').onclick = () => document.body.classList.toggle('notes');
+document.getElementById('btn-script').onclick = () => document.body.classList.add('script');
+document.getElementById('btn-reset').onclick = startTimer;
+document.querySelectorAll('#lang button').forEach((b) => b.addEventListener('click', () => {
+  if (lang === b.dataset.lang) return;
+  lang = b.dataset.lang;
+  try { localStorage.setItem('sw_lang', lang); } catch {}
+  applyLang();
+}));
+fit(); applyLang(); show(0); t0 = null; clearInterval(timerId);
+document.getElementById('timer').textContent = '0:00 / 1:00';
+document.addEventListener('keydown', () => { if (t0 === null) startTimer(); }, { once: true });
+</script>
+</body>
+</html>

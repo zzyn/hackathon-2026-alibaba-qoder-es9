@@ -1,0 +1,40 @@
+{
+  "index_patterns": ["logs-starwarp.*-*"],
+  "data_stream": {},
+  "priority": 500,
+  "template": {
+    "settings": {"index.mode": "logsdb", "number_of_replicas": 0},
+    "mappings": {
+      "properties": {
+        "@timestamp": {"type": "date"},
+        "event": {"properties": {"dataset": {"type": "keyword"}}},
+        "object_id": {"type": "keyword"},
+        "candidate_id": {"type": "keyword"},
+        "ra": {"type": "double"},
+        "dec": {"type": "double"},
+        "sky_pos": {"type": "geo_point"},
+        "mag": {"type": "float"},
+        "magerr": {"type": "float"},
+        "band": {"type": "keyword"},
+        "event_type": {"type": "keyword"},
+        "quality_score": {"type": "float"},
+        "source_url": {"type": "keyword"},
+        "proposal_id": {"type": "keyword"},
+        "status": {"type": "keyword"},
+        "author": {"type": "keyword"},
+        "session_id": {"type": "keyword"},
+        "target": {"type": "keyword"},
+        "rationale": {"type": "text"},
+        "priority": {"type": "keyword"},
+        "evidence": {"type": "object", "enabled": false},
+        "disclaimer": {"type": "keyword"},
+        "turn": {"type": "integer"},
+        "tool": {"type": "keyword"},
+        "args": {"type": "flattened"},
+        "total": {"type": "long"},
+        "took_ms": {"type": "long"},
+        "mode": {"type": "keyword"}
+      }
+    }
+  }
+}

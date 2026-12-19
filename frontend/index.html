@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StarWarp 星跃</title>
+    <script>
+      try {
+        if (localStorage.getItem("sw_lang") === "en") {
+          document.documentElement.lang = "en";
+          document.title = "StarWarp · Workbench";
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ccircle cx=%228%22 cy=%228%22 r=%223%22 fill=%22%23ffd479%22/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header id="top">
+      <div class="brand" data-en="StarWarp">StarWarp <span>星跃</span></div>
+      <div class="sub" data-en="Exoplanet target research · every claim traceable">系外行星观测目标调研 · 每条结论可回查</div>
+      <div class="spacer"></div>
+      <div id="target-pill" class="pill muted" data-en="Current target: not set">当前目标：未设定</div>
+      <div id="mode-switch" class="seg" role="group" aria-label="工作模式" data-en-aria="Work mode">
+        <button data-mode="live" title="调用模型与 ES" data-en="Live" data-en-title="Call the model and ES">实时</button><button data-mode="replay" title="播放录制，不调用模型与 ES（Ctrl+Shift+R）" data-en="Replay" data-en-title="Play recorded turns without calling the model or ES (Ctrl+Shift+R)">回放</button>
+      </div>
+      <div id="health-pill" class="pill muted" data-en="Checking…">检查中…</div>
+      <button id="lookup-toggle" class="ghost" title="按提案 ID 回查" data-en="Look up" data-en-title="Look up a proposal by ID">回查</button>
+      <button id="reset" class="ghost" title="新会话" data-en="New session" data-en-title="New session">新会话</button>
+      <div id="lang" role="group" aria-label="语言 / Language" title="语言 / Language" data-en-aria="Language" data-en-title="Language">
+        <button type="button" data-lang="zh" title="中文" data-en-title="Chinese">中</button><button type="button" data-lang="en" title="English">EN</button>
+      </div>
+    </header>
+    <main>
+      <section id="chat-col">
+        <form id="lookup" hidden><input id="lookup-id" placeholder="输入提案 ID，如 SW-20261212-af73" aria-label="提案 ID" data-en-ph="Enter a proposal ID, e.g. SW-20261212-af73" data-en-aria="Proposal ID" /><button type="submit" data-en="Find">查找</button></form>
+        <div id="chat"></div>
+        <div id="next"></div>
+        <form id="composer">
+          <textarea id="input" rows="2" placeholder="例如：帮我找距离地球 120 光年以内、大小接近地球的行星" data-en-ph="e.g. Find planets within 120 light-years of Earth that are close to Earth's size"></textarea>
+          <button id="send" type="submit" data-en="Send">发送</button>
+        </form>
+        <details id="more"><summary data-en="More examples">更多示例</summary><div id="suggest"></div></details>
+      </section>
+      <section id="side-col">
+        <div id="viz">
+          <div class="viz-tabs">
+            <button data-tab="map3d" class="tab" data-en="3D Star Map">3D 星图</button>
+            <button data-tab="skyimg" class="tab" data-en="Sky Image">天区影像</button>
+            <button data-tab="sky2d" class="tab" data-en="2D Sky">2D 天区</button>
+            <button data-tab="galaxy" class="tab" data-en="Milky Way">银河系</button>
+            <button data-tab="solar" class="tab" data-en="Solar System">太阳系</button>
+            <button data-tab="earth" class="tab" data-en="Earth View">地球视角</button>
+            <span id="viz-caption" class="muted"></span>
+          </div>
+          <div class="viz-stage">
+            <div id="map3d" class="pane"></div>
+            <div id="skyimg" class="pane"></div>
+            <div id="solar" class="pane"></div>
+            <div id="earth" class="pane"></div>
+            <div id="galaxy" class="pane"></div>
+            <div id="sky2d" class="pane"><svg id="sky" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid meet"></svg></div>
+          </div>
+        </div>
+        <div id="focus-strip" class="focus-strip"></div>
+        <div class="panel-title"><span data-en="Evidence Panel">证据面板</span> <span class="muted" data-en="one card per tool call">每次工具调用一张卡</span><span class="spacer"></span><button id="audit-btn" class="ghost mini" title="用 ES|QL 从调用记录数据流读回本会话的完整调用链" data-en="Session Audit" data-en-title="Read this session's full call chain back from the call-record data stream with ES|QL">会话审计</button></div>
+        <div id="xray"></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
